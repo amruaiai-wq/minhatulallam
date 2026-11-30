@@ -59,7 +59,7 @@ Thai summary website of **منحة العلام في شرح بلوغ المرا�
   fin4 now matches duplicate (bab, heading) pairs by start page. Write entries with `tools/w10.py BATCH.py`, validate with
   `fin4.py 10 1447`. KITABS lists (prototype + web) have id `jami`. The author counts 131 hadith; the numbering gives 130.
   Many matns here open with «وعنه»; the author notes h1455 «وعنه» really means Abu Hurayrah (a slip by Ibn Hajar or a copyist).
-  Done: باب الأدب (complete: intro pp. 5–6 + all topics, bab `adab`, hadith 1447–1462, pages 7–79). باب البر والصلة (complete: intro p. 80 + all topics, bab `birr`, hadith 1463–1476, pages 81–136; the book prints h1465 as «١٣/١٤٦٥», read as 3/1465). باب الزهد والورع (complete: intro pp. 137–140 + all topics, bab `zuhd`, hadith 1477–1487, pages 141–192).
+  Done: باب الأدب (complete: intro pp. 5–6 + all topics, bab `adab`, hadith 1447–1462, pages 7–79). باب البر والصلة (complete: intro p. 80 + all topics, bab `birr`, hadith 1463–1476, pages 81–136; the book prints h1465 as «١٣/١٤٦٥», read as 3/1465). باب الزهد والورع (complete: intro pp. 137–140 + all topics, bab `zuhd`, hadith 1477–1487, pages 141–192). باب الرَّهَب من مساوئ الأخلاق (complete: intro p. 193 + all 37 topics, bab `ruhb`, hadith 1488–1527, pages 194–310).
 - When the author comments before «الكلام عليه من وجوه», fold it into the most related wajh
   (no wajh 0).
 - toc.json headings were drafted before reading; when the scan's heading differs, the scan
