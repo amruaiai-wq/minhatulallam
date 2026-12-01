@@ -28,7 +28,7 @@ for vdir in sorted(ROOT.glob("vol*"), key=lambda p: int(p.name[3:])):
     last = max(last, toc["hadith_range"][1])
     entries += [json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
                 for f in glob.glob(str(vdir / "entries" / "*.json"))]
-entries.sort(key=lambda e: e["hadith"][0]["no"])
+entries.sort(key=lambda e: (e["hadith"][0]["no"], e["pages"][0]))
 toc = {"title_ar": "منحة العلام في شرح بلوغ المرام", "hadith_range": [1, last], "babs": babs,
        "kitab_intros": kitab_intros}
 

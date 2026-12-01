@@ -10,6 +10,8 @@ for f in sorted(glob.glob(f'vol{V}/entries/*.json')):
   assert [s['wajh'] for s in e['sections']]==list(range(1,len(e['sections'])+1)),f
   if not 3<=len(e['key_rulings_th'])<=5: print('kr',f,len(e['key_rulings_th']))
 nos=sorted(h['no'] for e in ents.values() for h in e['hadith'])
+DUP={'10':[1573]}.get(V,[])  # the book prints 1573 twice (27/1573, 28/1573)
+for d in DUP: nos.remove(d)
 assert not nos or nos==list(range(START,nos[-1]+1)),nos
 n=0; used=set()
 for b in toc['babs']:

@@ -226,7 +226,7 @@ mark { background: var(--gold-soft); color: inherit; padding: 0 2px; border-radi
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var nos = function (e) { return e.hadith.map(function (h) { return h.no; }); };
   var label = function (e) { var n = nos(e); return n.length > 1 ? n[0] + "–" + n[n.length - 1] : String(n[0]); };
-  var slug = function (e) { return "h" + e.hadith[0].no; };
+  var slug = function (e) { return "h" + (e.slug || e.hadith[0].no); };
   var ICON = {
     back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     mark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
@@ -447,7 +447,7 @@ mark { background: var(--gold-soft); color: inherit; padding: 0 2px; border-radi
   function route() {
     var h = (location.hash || "#home").slice(1), tab = "home";
     document.body.classList.remove("quick");
-    if (/^h\d+$/.test(h)) { viewHadith(h); tab = "toc"; }
+    if (/^h\d+b?$/.test(h)) { viewHadith(h); tab = "toc"; }
     else if (h === "search") { viewSearch(); tab = "search"; }
     else if (h === "toc") { viewToc(); tab = "toc"; }
     else if (h === "saved") { viewSaved(); tab = "saved"; }

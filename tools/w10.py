@@ -6,7 +6,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 ns = runpy.run_path(sys.argv[1])
 for e in ns.get("ENTRIES", []):
     nos = [h["no"] for h in e["hadith"]]
-    name = f"h{nos[0]}" + (f"-{nos[-1]}" if len(nos) > 1 else "")
+    name = f"h{e.get('slug', nos[0])}" + (f"-{nos[-1]}" if len(nos) > 1 else "")
     out = {"id": f"v10-{name}", "volume": 10}
     out.update(e)
     (root / f"vol10/entries/{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")

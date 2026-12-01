@@ -7,6 +7,7 @@ export type Section = { wajh: number; type: string; heading_ar: string | null; h
 export type Entry = {
   id: string; volume: number; bab: string; topic_ar: string; topic_th: string; pages: [number, number];
   hadith: Hadith[]; key_rulings_th: string[]; vocab?: { ar: string; th: string }[]; sections: Section[]; tags_th?: string[];
+  slug?: string; // only when two topics share a first hadith no. (the book prints 1573 twice)
 };
 export type Topic = { ar: string; th?: string; page: number; hadith_nos: number[] };
 export type Bab = { id: string; ar: string; th: string; page: number; kitab: string; volume: number; intro_th?: string[]; topics: Topic[] };
@@ -28,7 +29,7 @@ for (const v of vols) {
   const dir = path.join(ROOT, v, "entries");
   for (const f of fs.readdirSync(dir)) if (f.endsWith(".json")) entries.push(read(path.join(dir, f)));
 }
-entries.sort((a, b) => a.hadith[0].no - b.hadith[0].no);
+entries.sort((a, b) => a.hadith[0].no - b.hadith[0].no || a.pages[0] - b.pages[0]);
 
 export const KNAME: Record<string, string> = { taharah: "กิตาบฏอฮาเราะฮ์", hayd: "กิตาบอัลหัยฎ์", salah: "กิตาบอัศเศาะลาฮ์", janaiz: "กิตาบอัลญะนาอิซ", zakah: "กิตาบอัซซะกาฮ์", siyam: "กิตาบอัศศิยาม", hajj: "กิตาบอัลหัจญ์", buyu: "กิตาบอัลบุยูอ์", nikah: "กิตาบอันนิกาห์", talaq: "กิตาบอัฏเฏาะลาก", jinayat: "กิตาบอัลญินายาต", hudud: "กิตาบอัลหุดูด", jihad: "กิตาบอัลญิฮาด", atimah: "กิตาบอัลอัฏอิมะฮ์", ayman: "กิตาบอัลอัยมานวันนุซูร", qada: "กิตาบอัลเกาะฎออ์", itq: "กิตาบอัลอิตก์", jami: "กิตาบอัลญามิอ์" };
 export const KSHORT: Record<string, string> = { taharah: "ฏอฮาเราะฮ์", hayd: "อัลหัยฎ์", salah: "อัศเศาะลาฮ์", janaiz: "อัลญะนาอิซ", zakah: "อัซซะกาฮ์", siyam: "อัศศิยาม", hajj: "อัลหัจญ์", buyu: "อัลบุยูอ์", nikah: "อันนิกาห์", talaq: "อัฏเฏาะลาก", jinayat: "อัลญินายาต", hudud: "อัลหุดูด", jihad: "อัลญิฮาด", atimah: "อัลอัฏอิมะฮ์", ayman: "อัลอัยมาน", qada: "อัลเกาะฎออ์", itq: "อัลอิตก์", jami: "อัลญามิอ์" };
@@ -37,7 +38,7 @@ const babById = new Map(babs.map((b) => [b.volume + ":" + b.id, b]));
 export const babOf = (e: Entry) => babById.get(e.volume + ":" + e.bab)!;
 export const nos = (e: Entry) => e.hadith.map((h) => h.no);
 export const label = (e: Entry) => { const n = nos(e); return n.length > 1 ? n[0] + "–" + n[n.length - 1] : String(n[0]); };
-export const slug = (e: Entry) => String(e.hadith[0].no);
+export const slug = (e: Entry) => e.slug ?? String(e.hadith[0].no);
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const url = (p = "") => BASE + p;
 export const topicUrl = (e: Entry) => url("h/" + slug(e) + "/");
