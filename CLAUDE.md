@@ -136,7 +136,7 @@ Thai summary website of **منحة العلام في شرح بلوغ المرا�
   ญะนาบะฮ์, อิจญ์มาอ์, มักรูฮ์, หะรอม, วาญิบ, ศ่อฮีห์, หะซัน, ฎออีฟ, มุรสัล, เมากูฟ, มุดัลลิส.
   Honorific after a companion's name: (ร.ฎ.).
 - **Style guide (approved 2026-11-23, full table in `docs/style_guide.md`; applied to vols 1–8 by
-  `tools/style_fix.py`, check with `tools/audit.py`):** ท่านเราะซูล / เราะซูลุลลอฮ์ · สุนนะฮ์ ·
+  `tools/style_fix.py`, check with `tools/audit.py`):** ท่านเราะซูล / เราะซูลุลลอฮ์ · สุนนะฮ์ (also for สุนัต: all 734 replaced 2026-12-06, user choice) ·
   ศ่อฮีห์ = grade, เศาะฮีห์ = book title (เศาะฮีห์บุคอรีย์, เศาะฮีห์ทั้งสอง) · หะซัน = grade, หะสัน = name ·
   อุละมาอ์ (นักหะดีษ, นักภาษา) · ฟุเกาะฮาอ์ · อิจญ์มาอ์ (not มติ) · ฟัรฎู/วาญิบ follow the Arabic word ·
   รายงาน / รายงานโดย (not บันทึกโดย) · (บุคอรีย์และมุสลิม) for متفق عليه · บุคอรีย์ (no อัล) ·
